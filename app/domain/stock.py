@@ -18,15 +18,21 @@ def effective_minute(query, context):
 
 
 def hold_active(hold, minute):
-    return (
-        hold.get("kind") == "reservation" and
-        (hold["status"] == "issued" or hold["status"] == "held" and hold["expires"] > minute)
-    )
+    if hold.get("kind") not in ("reservation", "backup"):
+        return False
+    return hold["status"] == "issued" or hold["status"] == "held" and hold["expires"] > minute
+
+
+def _occupied(hold):
+    # 两站接用的备衬只占一片，按片号去重，不因两站各记一次而扣两片。
+    if hold.get("kind") == "backup":
+        return {selection["id"] for selection in hold["allocation"]}
+    return [selection["id"] for selection in hold["allocation"]]
 
 
 def available_stock(records, minute):
     quantity = Counter({row["id"]: row["stock"] for row in records if row.get("kind") == "insert"})
     for hold in records:
         if hold_active(hold, minute):
-            quantity.subtract(selection["id"] for selection in hold["allocation"])
+            quantity.subtract(_occupied(hold))
     return quantity

@@ -9,6 +9,7 @@ PROFILE = {
         "08:30 工位核桃木、闭孔泡沫托衬分别称重并标价，库存按整片计算。",
         "09:00 按每条运线的可用材质、余量和带箱限重筛掉不可用型号。",
         "09:20 复核两路共用和分路采购选项，拒绝超出备件总额的组合。",
+        "09:30 前站还箱未到时按两站交接时限决定是否锁一片备衬。",
         "10:00 库管暂锁主方案各型号的数量，给领用单标出过期时段。",
         "10:30 交付领用或释放未用库存，之后的新查配立即反映余量。",
     ],
@@ -28,7 +29,19 @@ POLICY = {"min_margin_mm": 2, "hold_minutes": 25, "allowed_materials": ["foam", 
 OTHER_POLICY = {**POLICY, "allowed_materials": ["pulp", "wood"]}
 COMMANDS = {"reserve_bundle": "暂锁多路线托衬主方案并出预约单",
             "issue_bundle": "将有效预约签发为领用单",
-            "release_bundle": "释放本人的暂锁预约"}
+            "release_bundle": "释放本人的暂锁预约",
+            "plan_relay": "按两站交接时限给出是否锁备衬的建议",
+            "lock_backup": "九点半前锁定一片合用的备衬",
+            "record_handover": "登记前站还箱交接，按实际交接时间衔接两站",
+            "transfer_bundle": "前站还箱后转运托衬到后站",
+            "inspect_bundle": "后站验衬，重试不重复添片",
+            "receive_bundle": "后站验好托衬后领用"}
+VIEWER_COMMANDS = ("plan_relay",)
+# 两站接用同一片托衬：前站九点至九点五十还箱，转运加验衬二十分钟，后站十点开场。
+# 九点半前八十元可锁一片备衬，过点让给别团。
+RELAY = {"return_open_minute": 540, "return_close_minute": 590,
+         "handling_minutes": 20, "back_open_minute": 600,
+         "backup_fee_cents": 8000, "lock_deadline_minute": 570}
 ROUTE_A = {"route": "port", "case_mm": [380, 290, 50], "puppet_mm": [305, 222, 24],
            "load_limit_g": 390, "material_options": ["foam", "pulp"]}
 ROUTE_B = {"route": "river", "case_mm": [365, 275, 47], "puppet_mm": [264, 186, 18],

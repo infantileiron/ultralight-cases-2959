@@ -1,6 +1,7 @@
 from hashlib import sha256
 import json
 
+from . import relay
 from .engine import evaluate
 from .stock import bounded_int, bounded_text, effective_minute
 
@@ -28,6 +29,8 @@ def _reserve(payload, records, policy, context, key, actor, request, minute):
 
 
 def apply(command, payload, records, policy, context):
+    if command in relay.COMMANDS:
+        return relay.apply(command, payload, records, policy, context)
     key, actor, request = _keys(payload, context)
     minute = effective_minute(payload, context)
     old = next((row for row in records if row["id"] == key and row.get("kind") == "reservation"), None)
