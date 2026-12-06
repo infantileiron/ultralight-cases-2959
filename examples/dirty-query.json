@@ -1,0 +1,39 @@
+{
+  "routes": [
+    {
+      "route": "river",
+      "case_mm": [
+        365,
+        275,
+        47
+      ],
+      "puppet_mm": [
+        264,
+        186,
+        18
+      ],
+      "load_limit_g": 315,
+      "material_options": [
+        "foam"
+      ]
+    },
+    {
+      "route": "river",
+      "case_mm": [
+        365,
+        275,
+        47
+      ],
+      "puppet_mm": [
+        264,
+        186,
+        18
+      ],
+      "load_limit_g": 315,
+      "material_options": [
+        "foam"
+      ]
+    }
+  ],
+  "budget_cents": 3000
+}
